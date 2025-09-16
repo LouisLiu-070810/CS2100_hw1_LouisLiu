@@ -26,7 +26,7 @@ class TestAdditionalQuestions(unittest.TestCase):
             # Expected result format: {'question1_key': True, 'question2_key': False}
             # Common examples: 'old23', 'honors', 'athlete', 'work_study', etc.
             # self.assertEqual(result, {'old23': True, 'honors': False})
-            pass
+            self.assertEqual(result, {'old23': True, 'honors': False})
 
     def test_ask_additional_questions_reverse(self) -> None:
         """Test ask_additional_questions with n/y responses."""
@@ -34,7 +34,7 @@ class TestAdditionalQuestions(unittest.TestCase):
             result = self.question_asker.ask_additional_questions()
             # Test with opposite responses (n first, y second):
             # self.assertEqual(result, {'old23': False, 'honors': True})
-            pass
+            self.assertEqual(result, {'old23': False, 'honors': True})
 
     def test_ask_additional_questions_uppercase(self) -> None:
         """Test ask_additional_questions with uppercase responses."""
@@ -42,7 +42,7 @@ class TestAdditionalQuestions(unittest.TestCase):
             result = self.question_asker.ask_additional_questions()
             # Test that uppercase Y/N work correctly:
             # self.assertEqual(result, {'old23': True, 'honors': False})
-            pass
+            self.assertEqual(result, {'old23': True, 'honors': False})
 
     def test_ask_additional_questions_with_invalid_input(self) -> None:
         """Test ask_additional_questions with some invalid inputs."""
@@ -51,4 +51,4 @@ class TestAdditionalQuestions(unittest.TestCase):
             # Test that the method handles invalid input gracefully for both questions:
             # Expected: should return proper dict after rejecting 'invalid' and 'maybe'
             # self.assertEqual(result, {'old23': True, 'honors': False})
-            pass
+            self.assertEqual(result, {'old23': True, 'honors': False})

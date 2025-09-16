@@ -28,13 +28,22 @@ class HousingQuestionAsker:
         4. Handle invalid input by asking again
         5. Return the valid integer
         """
-        pass
+        while True:
+            try:
+                year = int(input("Enter your class year (1=Freshman, 2=Sophomore, 3=Junior, 4=Senior): "))
+                if year in [1, 2, 3, 4]:
+                    return year
+                else:
+                    print("Invalid input. Please enter 1, 2, 3, or 4.")
+            except ValueError:
+                print("Invalid input. Please enter a number.")
+
 
     def ask_graduation_status(self) -> bool:
         """Ask if the student is graduating this semester.
         
         Requirements based on tests:
-        - Prompt: "Are you graduating this semester? (y/n)"
+        - Prompt: "Are you graduating this semester? (y/n)" 
         - Accept 'y', 'Y', 'n', 'N'
         - Return True for yes, False for no
         - Handle invalid input gracefully (keep asking until valid)
@@ -49,7 +58,14 @@ class HousingQuestionAsker:
         4. Handle invalid input by asking again
         5. Return True for y/Y, False for n/N
         """
-        pass
+        while True:
+                status = str(input("Are you graduating this semseter? (y/n)"))
+                if status in ['y','Y']:
+                    return True
+                elif status in ['n','N']:
+                    return False
+                else:
+                    print("Invalid inputs, please enter 'y" or 'n')
 
     def ask_credits_earned(self) -> int:
         """Ask for credits earned and return as int.
@@ -67,7 +83,15 @@ class HousingQuestionAsker:
         4. Handle invalid input by asking again
         5. Return the valid integer
         """
-        pass
+        while True:
+            try:
+                points = int(input("How many credits have you earned?"))
+                if points >= 0:
+                    return points
+                else:
+                    print("Points must above 0, please enter again!")
+            except ValueError:
+                print("Invalid input, please enter a number")
 
     def ask_additional_questions(self) -> dict[str, bool]:
         """Ask at least two yes/no questions and return a dict of responses.
@@ -100,4 +124,26 @@ class HousingQuestionAsker:
             'your_second_key': boolean_result_2 
             }
         """
-        pass
+        responses = {}
+        while True:
+            answer = input("Are you older than 23? (y/n): ")
+            if answer in ['y', 'Y']:
+                responses['old23'] = True
+                break
+            elif answer in ['n', 'N']:
+                responses['old23'] = False
+                break
+            else:
+                print("Invalid input. Please enter 'y' or 'n'.")
+
+        while True:
+            answer = input("Are you in the honors program? (y/n): ").strip().lower()
+            if answer in ['Y', 'y']:
+                responses['honors'] = True
+                break
+            elif answer in ['N', 'n']:
+                responses['honors'] = False
+                break
+            else:
+                print("Invalid input. Please enter 'y' or 'n'.")
+        return responses

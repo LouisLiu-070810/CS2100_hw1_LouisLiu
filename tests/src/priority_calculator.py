@@ -26,7 +26,7 @@ class HousingPriorityCalculator:
         
         Implement logic to calculate points based on class year
         """
-        pass
+        return year * 2
 
     def points_for_graduation(self, is_graduating: bool) -> int:
         """ 
@@ -37,7 +37,7 @@ class HousingPriorityCalculator:
         
         Implement logic for calculating points for a graduating student
         """
-        pass
+        return 5 if is_graduating else 0
 
     def points_for_credits(self, num_credits: int) -> int:
         """
@@ -56,7 +56,7 @@ class HousingPriorityCalculator:
         
         Implement points system for credits.
         """
-        pass
+        return num_credits
 
     def points_for_additional_questions(self, responses: dict[str, bool]) -> int:
         """
@@ -71,8 +71,12 @@ class HousingPriorityCalculator:
         
         Implement scoring logic.
         """
-        pass
-
+        points: int = 0
+        if responses.get('old23',True):
+            points += 4
+        if responses.get('honors',True):
+            points += 10
+        return points
     def calculate_total_score(
         self,
         year: int,
@@ -80,6 +84,7 @@ class HousingPriorityCalculator:
         num_credits: int,
         additional_responses: dict[str, bool],
     ) -> int:
+    
         """
         Calculate the total priority score based on all inputs.
 
@@ -104,4 +109,10 @@ class HousingPriorityCalculator:
             
         Use the other methods you implemented to calculate total score
         """
-        pass
+        total = (
+            self.points_for_class_year(year)
+            + self.points_for_graduation(is_graduating)
+            + self.points_for_credits(num_credits)
+            + self.points_for_additional_questions(additional_responses)
+        )
+        return total

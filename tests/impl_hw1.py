@@ -33,7 +33,7 @@ class TestHousingPriorityIntegration(unittest.TestCase):
         # This is just an example
         # You'll need to uncomment and update based on your scoring system:
         # expected = 9
-
+        expected = 8 + 5 + 16 + 10
         with patch.object(HousingQuestionAsker, 'ask_class_year', return_value=4), \
              patch.object(HousingQuestionAsker, 'ask_graduation_status', return_value=True), \
              patch.object(HousingQuestionAsker, 'ask_credits_earned', return_value=16), \
@@ -42,7 +42,8 @@ class TestHousingPriorityIntegration(unittest.TestCase):
             # Uncomment and complete this test:
             # result = calculate_score()
             # self.assertEqual(result, expected)
-            pass
+            result = calculate_score()
+            self.assertEqual(result,expected)
 
     def test_calculate_score_freshman(self) -> None:
         """Test calculate_score for a freshman (no graduation question should be asked)."""
@@ -53,7 +54,7 @@ class TestHousingPriorityIntegration(unittest.TestCase):
 
         # Uncomment and update this based on your actual point system:
         # expected = 5
-
+        expected = 2 + 0 + 8
         with patch.object(HousingQuestionAsker, 'ask_class_year', return_value=1), \
              patch.object(HousingQuestionAsker, 'ask_credits_earned', return_value=8), \
              patch.object(HousingQuestionAsker, 'ask_additional_questions',
@@ -61,13 +62,14 @@ class TestHousingPriorityIntegration(unittest.TestCase):
             # Uncomment and complete this test:
             # result = calculate_score()
             # self.assertEqual(result, expected)
-            pass
+            result = calculate_score()
+            self.assertEqual(result, expected)
 
     def test_calculate_score_senior_not_graduating(self) -> None:
         """Test calculate_score for a non-graduating senior."""
         # Uncomment and update this based on your actual point system:
         # expected = 7
-
+        expected = 6 + 5 + 20 + 4
         with patch.object(HousingQuestionAsker, 'ask_class_year', return_value=4), \
              patch.object(HousingQuestionAsker, 'ask_graduation_status', return_value=False), \
              patch.object(HousingQuestionAsker, 'ask_credits_earned', return_value=20), \
@@ -76,13 +78,14 @@ class TestHousingPriorityIntegration(unittest.TestCase):
             # Uncomment and complete this test:
             # result = calculate_score()
             # self.assertEqual(result, expected)
-            pass
+            result = calculate_score()
+            self.assertEqual(result, expected)
 
     def test_calculate_score_junior(self) -> None:
         """Test calculate_score for a junior (no graduation question should be asked)."""
         # Uncomment and update this based on your actual point system:
         # expected = 8
-
+        expected = 4 + 0 + 0 + 14
         with patch.object(HousingQuestionAsker, 'ask_class_year', return_value=3), \
              patch.object(HousingQuestionAsker, 'ask_credits_earned', return_value=12), \
              patch.object(HousingQuestionAsker, 'ask_additional_questions',
@@ -90,4 +93,6 @@ class TestHousingPriorityIntegration(unittest.TestCase):
             # Uncomment and complete this test:
             # result = calculate_score()
             # self.assertEqual(result, expected)
-            pass
+            result = calculate_score()
+            self.assertEqual(result, expected)
+
